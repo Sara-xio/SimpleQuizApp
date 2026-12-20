@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">SimpleQuizApp</string>
+    <string name="quiz_title">Simple Quiz App</string>
+    <string name="quiz_subtitle">Question 1 of 1</string>
+    <string name="question_text">What is the capital of France?</string>
+    <string name="option_paris">Paris</string>
+    <string name="option_london">London</string>
+    <string name="option_berlin">Berlin</string>
+    <string name="option_madrid">Madrid</string>
+    <string name="submit_button">Submit</string>
+    <string name="msg_select_answer">Please select an answer before submitting.</string>
+    <string name="msg_correct">Correct!</string>
+    <string name="msg_incorrect">Incorrect! Correct answer is Paris.</string>
+</resources>

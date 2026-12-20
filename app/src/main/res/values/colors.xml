@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Quiz App Color Scheme -->
+    <color name="quiz_background">#F4F7FB</color>
+    <color name="quiz_card_background">#FFFFFF</color>
+    <color name="quiz_card_border">#E2E8F0</color>
+
+    <color name="quiz_primary">#2563EB</color>
+    <color name="quiz_primary_pressed">#1D4ED8</color>
+    <color name="quiz_disabled">#94A3B8</color>
+
+    <color name="quiz_text_primary">#1E293B</color>
+    <color name="quiz_text_secondary">#64748B</color>
+    <color name="quiz_option_border">#CBD5E1</color>
+    <color name="quiz_option_background">#F8FAFC</color>
+
+    <!-- Result Feedback Colors -->
+    <color name="quiz_correct_text">#15803D</color>
+    <color name="quiz_correct_bg">#DCFCE7</color>
+    <color name="quiz_incorrect_text">#B91C1C</color>
+    <color name="quiz_incorrect_bg">#FEE2E2</color>
+    <color name="quiz_warning_text">#B45309</color>
+    <color name="quiz_warning_bg">#FEF3C7</color>
+</resources>
