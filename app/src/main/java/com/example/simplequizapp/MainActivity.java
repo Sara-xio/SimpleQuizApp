@@ -1,27 +1,36 @@
 package com.example.simplequizapp;
 
-import android.content.res.ColorStateList;
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.simplequizapp.adapter.CategoryAdapter;
+import com.example.simplequizapp.data.BuiltInQuestions;
+import com.example.simplequizapp.data.QuizStorage;
+import com.google.android.material.card.MaterialCardView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * QuizMaster Home Screen: entry point for starting quizzes, browsing categories,
+ * creating custom questions, and viewing previous results.
+ */
 public class MainActivity extends AppCompatActivity {
 
-    private static final String CORRECT_ANSWER = "Paris";
-
-    private RadioGroup rgOptions;
-    private Button btnSubmit;
-    private TextView tvResult;
+    private QuizStorage storage;
+    private TextView tvHomeStats;
+    private RecyclerView rvCategories;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,58 +43,57 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        rgOptions = findViewById(R.id.rgOptions);
-        btnSubmit = findViewById(R.id.btnSubmit);
-        tvResult = findViewById(R.id.tvResult);
+        storage = new QuizStorage(this);
 
-        btnSubmit.setOnClickListener(v -> handleSubmit());
+        tvHomeStats = findViewById(R.id.tvHomeStats);
+        Button btnStartQuiz = findViewById(R.id.btnStartQuiz);
+        MaterialCardView cardCreateQuiz = findViewById(R.id.cardCreateQuiz);
+        MaterialCardView cardViewHistory = findViewById(R.id.cardViewHistory);
+        rvCategories = findViewById(R.id.rvCategories);
+        rvCategories.setLayoutManager(new LinearLayoutManager(this));
+
+        btnStartQuiz.setOnClickListener(v -> startQuizForCategory(BuiltInQuestions.CATEGORY_ALL));
+        cardCreateQuiz.setOnClickListener(v ->
+                startActivity(new Intent(this, CreateQuizActivity.class)));
+        cardViewHistory.setOnClickListener(v ->
+                startActivity(new Intent(this, HistoryActivity.class)));
     }
 
-    private void handleSubmit() {
-        int selectedOptionId = rgOptions.getCheckedRadioButtonId();
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshHomeData();
+    }
 
-        if (selectedOptionId == -1) {
-            showResult(
-                    getString(R.string.msg_select_answer),
-                    R.color.quiz_warning_text,
-                    R.color.quiz_warning_bg
-            );
+    private void refreshHomeData() {
+        int totalQuestions = storage.getQuestionsForCategory(BuiltInQuestions.CATEGORY_ALL).size();
+        int historyCount = storage.getQuizHistory().size();
+        tvHomeStats.setText(totalQuestions + " Questions Available  •  "
+                + historyCount + (historyCount == 1 ? " Quiz Taken" : " Quizzes Taken"));
+
+        List<CategoryAdapter.CategoryItem> items = new ArrayList<>();
+        for (String category : BuiltInQuestions.CATEGORIES) {
+            int count = storage.getQuestionsForCategory(category).size();
+            items.add(new CategoryAdapter.CategoryItem(category, count));
+        }
+
+        int customCount = storage.getCustomQuestions().size();
+        if (customCount > 0) {
+            items.add(new CategoryAdapter.CategoryItem(BuiltInQuestions.CATEGORY_CUSTOM, customCount));
+        }
+
+        CategoryAdapter adapter = new CategoryAdapter(items,
+                item -> startQuizForCategory(item.name));
+        rvCategories.setAdapter(adapter);
+    }
+
+    private void startQuizForCategory(String category) {
+        if (storage.getQuestionsForCategory(category).isEmpty()) {
+            Toast.makeText(this, "No questions available in this category yet.", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        RadioButton selectedRadioButton = findViewById(selectedOptionId);
-        String selectedAnswer = selectedRadioButton.getText().toString();
-
-        if (CORRECT_ANSWER.equals(selectedAnswer)) {
-            showResult(
-                    getString(R.string.msg_correct),
-                    R.color.quiz_correct_text,
-                    R.color.quiz_correct_bg
-            );
-        } else {
-            showResult(
-                    getString(R.string.msg_incorrect),
-                    R.color.quiz_incorrect_text,
-                    R.color.quiz_incorrect_bg
-            );
-        }
-
-        disableQuizInputs();
-    }
-
-    private void showResult(String message, int textColorRes, int backgroundColorRes) {
-        tvResult.setText(message);
-        tvResult.setTextColor(ContextCompat.getColor(this, textColorRes));
-        tvResult.setBackgroundTintList(
-                ColorStateList.valueOf(ContextCompat.getColor(this, backgroundColorRes))
-        );
-        tvResult.setVisibility(View.VISIBLE);
-    }
-
-    private void disableQuizInputs() {
-        for (int i = 0; i < rgOptions.getChildCount(); i++) {
-            rgOptions.getChildAt(i).setEnabled(false);
-        }
-        btnSubmit.setEnabled(false);
+        Intent intent = new Intent(this, QuizActivity.class);
+        intent.putExtra(QuizActivity.EXTRA_CATEGORY, category);
+        startActivity(intent);
     }
 }

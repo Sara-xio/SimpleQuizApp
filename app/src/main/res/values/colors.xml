@@ -3,25 +3,51 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Quiz App Color Scheme -->
-    <color name="quiz_background">#F4F7FB</color>
-    <color name="quiz_card_background">#FFFFFF</color>
-    <color name="quiz_card_border">#E2E8F0</color>
+    <!-- QuizMaster Purple & Blue Educational Color Scheme -->
+    <color name="qm_background">#F5F7FF</color>
+    <color name="qm_surface">#FFFFFF</color>
+    <color name="qm_surface_tint">#EEF2FF</color>
+    <color name="qm_border">#E2E8F0</color>
 
-    <color name="quiz_primary">#2563EB</color>
-    <color name="quiz_primary_pressed">#1D4ED8</color>
-    <color name="quiz_disabled">#94A3B8</color>
+    <color name="qm_primary_purple">#5B4CF5</color>
+    <color name="qm_primary_purple_dark">#4338CA</color>
+    <color name="qm_accent_blue">#2563EB</color>
+    <color name="qm_accent_blue_light">#DBEAFE</color>
+    <color name="qm_purple_light">#EDE9FE</color>
 
-    <color name="quiz_text_primary">#1E293B</color>
-    <color name="quiz_text_secondary">#64748B</color>
-    <color name="quiz_option_border">#CBD5E1</color>
-    <color name="quiz_option_background">#F8FAFC</color>
+    <color name="qm_text_primary">#1E293B</color>
+    <color name="qm_text_secondary">#64748B</color>
+    <color name="qm_disabled">#94A3B8</color>
 
-    <!-- Result Feedback Colors -->
-    <color name="quiz_correct_text">#15803D</color>
-    <color name="quiz_correct_bg">#DCFCE7</color>
-    <color name="quiz_incorrect_text">#B91C1C</color>
-    <color name="quiz_incorrect_bg">#FEE2E2</color>
-    <color name="quiz_warning_text">#B45309</color>
-    <color name="quiz_warning_bg">#FEF3C7</color>
+    <!-- Option States -->
+    <color name="qm_option_bg">#F8FAFC</color>
+    <color name="qm_option_border">#CBD5E1</color>
+
+    <!-- Semantic Result Indicators -->
+    <color name="qm_correct_text">#15803D</color>
+    <color name="qm_correct_bg">#DCFCE7</color>
+    <color name="qm_incorrect_text">#B91C1C</color>
+    <color name="qm_incorrect_bg">#FEE2E2</color>
+    <color name="qm_unanswered_text">#475569</color>
+    <color name="qm_unanswered_bg">#E2E8F0</color>
+    <color name="qm_warning_text">#B45309</color>
+    <color name="qm_warning_bg">#FEF3C7</color>
+
+    <!-- Legacy aliases kept for compatibility -->
+    <color name="quiz_background">@color/qm_background</color>
+    <color name="quiz_card_background">@color/qm_surface</color>
+    <color name="quiz_card_border">@color/qm_border</color>
+    <color name="quiz_primary">@color/qm_primary_purple</color>
+    <color name="quiz_primary_pressed">@color/qm_primary_purple_dark</color>
+    <color name="quiz_disabled">@color/qm_disabled</color>
+    <color name="quiz_text_primary">@color/qm_text_primary</color>
+    <color name="quiz_text_secondary">@color/qm_text_secondary</color>
+    <color name="quiz_option_border">@color/qm_option_border</color>
+    <color name="quiz_option_background">@color/qm_option_bg</color>
+    <color name="quiz_correct_text">@color/qm_correct_text</color>
+    <color name="quiz_correct_bg">@color/qm_correct_bg</color>
+    <color name="quiz_incorrect_text">@color/qm_incorrect_text</color>
+    <color name="quiz_incorrect_bg">@color/qm_incorrect_bg</color>
+    <color name="quiz_warning_text">@color/qm_warning_text</color>
+    <color name="quiz_warning_bg">@color/qm_warning_bg</color>
 </resources>

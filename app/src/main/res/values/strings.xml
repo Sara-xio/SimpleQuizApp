@@ -1,14 +1,57 @@
 <resources>
-    <string name="app_name">SimpleQuizApp</string>
-    <string name="quiz_title">Simple Quiz App</string>
-    <string name="quiz_subtitle">Question 1 of 1</string>
-    <string name="question_text">What is the capital of France?</string>
-    <string name="option_paris">Paris</string>
-    <string name="option_london">London</string>
-    <string name="option_berlin">Berlin</string>
-    <string name="option_madrid">Madrid</string>
-    <string name="submit_button">Submit</string>
-    <string name="msg_select_answer">Please select an answer before submitting.</string>
-    <string name="msg_correct">Correct!</string>
-    <string name="msg_incorrect">Incorrect! Correct answer is Paris.</string>
+    <string name="app_name">QuizMaster</string>
+    <string name="home_welcome_title">Welcome to QuizMaster</string>
+    <string name="home_welcome_subtitle">Sharpen your tech and general knowledge with interactive practice quizzes.</string>
+    <string name="btn_start_quiz">Start Full Practice Quiz</string>
+    <string name="btn_create_quiz">Create Your Own Quiz</string>
+    <string name="btn_view_history">View Previous Results</string>
+    <string name="section_categories">Practice Categories</string>
+
+    <!-- Quiz Screen -->
+    <string name="btn_previous">Previous</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_lock_answer">Submit Answer</string>
+    <string name="btn_answer_locked">Answer Submitted</string>
+    <string name="btn_review_finish">Review &amp; Finish</string>
+    <string name="msg_select_before_submit">Please select an option first, or tap Next to skip.</string>
+    <string name="msg_already_locked">Answer already submitted for this question.</string>
+
+    <!-- Result Screen -->
+    <string name="result_title">Quiz Results</string>
+    <string name="label_total_questions">Total</string>
+    <string name="label_correct">Correct</string>
+    <string name="label_incorrect">Incorrect</string>
+    <string name="label_unanswered">Unanswered</string>
+    <string name="label_final_score">Final Score</string>
+    <string name="label_accuracy">Accuracy</string>
+    <string name="label_time_taken">Time Taken</string>
+    <string name="btn_retake_quiz">Retake Quiz</string>
+    <string name="btn_review_answers">Review Answers</string>
+    <string name="btn_back_home">Back to Home</string>
+    <string name="section_analysis">Detailed Performance Analysis</string>
+    <string name="section_topics_well">Topics Performed Well</string>
+    <string name="section_topics_improve">Topics Needing Improvement</string>
+    <string name="section_question_review">Question-Wise Answer Review</string>
+
+    <!-- Create Quiz Screen -->
+    <string name="create_quiz_title">Create Your Own Quiz</string>
+    <string name="hint_question">Enter your question</string>
+    <string name="hint_option_a">Option A</string>
+    <string name="hint_option_b">Option B</string>
+    <string name="hint_option_c">Option C</string>
+    <string name="hint_option_d">Option D</string>
+    <string name="hint_explanation">Short explanation for the correct answer</string>
+    <string name="label_correct_option">Select Correct Answer:</string>
+    <string name="label_category">Category:</string>
+    <string name="label_difficulty">Difficulty:</string>
+    <string name="btn_save_question">Save Question</string>
+    <string name="btn_update_question">Update Question</string>
+    <string name="btn_cancel_edit">Cancel Edit</string>
+    <string name="section_saved_custom">Your Custom Questions</string>
+    <string name="empty_custom_questions">No custom questions yet. Add one above to practice your own questions!</string>
+
+    <!-- History Screen -->
+    <string name="history_title">Previous Results</string>
+    <string name="btn_clear_history">Clear History</string>
+    <string name="empty_history">No quiz attempts recorded yet. Complete a quiz to see your history here!</string>
 </resources>
